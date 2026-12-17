@@ -5,9 +5,10 @@ This repository contains **2,856 live per-item model evaluations** across **4 re
 ## Verify Hardware Silicon & All 1,566 Receipts Offline (`$0.00`, Zero Trust)
 
 ```bash
-# 1. Verify all 1566 Ed25519-signed benchmark receipts offline (zero dependencies)
+# 1. Verify all 1566 Ed25519-signed benchmark receipts, 3.33x bijection, & Wh/Verified-Solve energy metrics offline
 node verify_all_receipts.mjs ./verified_paxiom_receipts.jsonl
 node verify_lossless_compaction.mjs
+node verify_energy_efficiency_metrics.mjs
 
 # 2. Verify live AMD SEV-SNP (VMPL0, DEBUG=0) enclave silicon via Red Hat / AMD VirTEE snpguest
 npx -y @paxiom/x402-guard export-snpguest-bundle https://api.paxiom.org ./snp-bundle
@@ -35,3 +36,4 @@ snpguest verify attestation ./snp-bundle ./snp-bundle/report.bin
 - `verified_paxiom_receipts.jsonl`: All `1,566` raw `Ed25519`-signed `paxiom.receipt.v0` execution receipts.
 - `verify_all_receipts.mjs`: Zero-dependency offline RFC 8785 JCS + `Ed25519` receipt verifier.
 - `verify_lossless_compaction.mjs`: Zero-dependency offline verifier proving bit-exact round-trip bijection (`SHA-256(Decompress(Compress(M))) == SHA-256(M)`), `uint256`/`int64` JSON numeric preservation, and Python indentation invariance.
+- `verify_energy_efficiency_metrics.mjs`: Zero-dependency offline audit computing exact `Tokens / Verified Solve`, `Joules / Verified Solve`, and `Watt-Hours / Verified Solve` (`Wh/Solve`, charging `paxiom/monad-1` `+4.0%` `AMD SEV-SNP` memory-encryption overhead) across all `2,856` live runs (`0.313 Wh/Solve` vs. `0.673 Wh/Solve` on `openai/gpt-oss-120b`, `-53.5%` suite-wide and `-69.6%` on `AIME 2024+2025`; see https://paxiom.org/energy.html).

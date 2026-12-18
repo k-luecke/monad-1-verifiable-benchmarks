@@ -31,7 +31,7 @@ snpguest verify attestation ./snp-bundle ./snp-bundle/report.bin
 | **7-Metric Macro-Average** | Equal-Weighted Across All 7 Capability Tasks | `714` | **`48.6%`** | **`69.0%`** | **`64.2%`** | **`83.3%`** |
 
 ## Files Included
-- `WHITEPAPER.md` & `whitepaper.pdf`: Release technical whitepaper covering `AMD SEV-SNP` blind clearing, real-time off-peak `x402` routing, `paxiom.receipt.v0` non-repudiation, `Monad-1` cross-family verification, and full 4-model ablation analysis.
+- `WHITEPAPER.md` & `whitepaper.pdf`: Release technical whitepaper covering `AMD SEV-SNP` blind clearing, real-time off-peak `x402` routing, `paxiom.receipt.v0` non-repudiation, `Monad-1` enclave-verified reasoning, and full 4-model ablation analysis.
 - `benchmark_predictions_4models.jsonl`: All `2,856` per-item predictions, ground-truth labels, token counts, latencies, and receipt IDs across all `4` models.
 - `verified_paxiom_receipts.jsonl`: All `1,566` raw `Ed25519`-signed `paxiom.receipt.v0` execution receipts.
 - `verify_all_receipts.mjs`: Zero-dependency offline RFC 8785 JCS + `Ed25519` receipt verifier.
